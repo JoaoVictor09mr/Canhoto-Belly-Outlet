@@ -12,14 +12,14 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit('Finalize a compra pelo formulário. <a href="produtos.php">Voltar à loja</a>');
 }
 
-// Confere a forma de pagamento antes de armazenar o arquivo.
+
 $pagamento = isset($_POST['pagamento']) ? trim($_POST['pagamento']) : '';
 $formasPermitidas = array('Pix', 'Cartão', 'Boleto');
 if (!in_array($pagamento, $formasPermitidas, true)) {
     exit('Forma de pagamento inválida. <a href="javascript:history.back()">Voltar</a>');
 }
 
-// Identifica se a compra veio do carrinho ou da compra direta.
+
 $itensVenda = array();
 if (!empty($_SESSION['carrinho']) && is_array($_SESSION['carrinho'])) {
     foreach ($_SESSION['carrinho'] as $item) {
@@ -42,7 +42,7 @@ if (!empty($_SESSION['carrinho']) && is_array($_SESSION['carrinho'])) {
     $itensVenda[] = array('produto' => $nome, 'valor' => $valor);
 }
 
-// Recebe e valida o comprovante conforme o manual do professor.
+
 if (!isset($_FILES['comprovante']) || !is_array($_FILES['comprovante'])) {
     exit('Comprovante não recebido. Confira o formulário de envio.');
 }
@@ -103,7 +103,6 @@ if (!move_uploaded_file($origem, $caminhoDestino)) {
     exit('Não foi possível salvar o comprovante na pasta uploads.');
 }
 
-// Registra as vendas no banco usando consulta preparada e transação.
 include 'cons.PHP';
 if (!$conexao) {
     unlink($caminhoDestino);
@@ -144,11 +143,9 @@ try {
 }
 mysqli_close($conexao);
 
-// Registro simples do upload solicitado no manual (data, nome gerado e tamanho).
 $registro = date('Y-m-d H:i:s') . ' | ' . $nomeNovo . ' | ' . (int) $arquivo['size'] . ' bytes' . PHP_EOL;
 file_put_contents($pastaUploads . 'registro.txt', $registro, FILE_APPEND | LOCK_EX);
 
-// Envio do e-mail com PHPMailer. A credencial fica fora de htdocs.
 $mensagemEmail = 'A venda foi registrada. Configure C:/xampp/config/smtp.php para habilitar o e-mail.';
 $caminhoConfiguracao = 'C:/xampp/config/smtp.php';
 $autoload = __DIR__ . '/vendor/autoload.php';
