@@ -91,14 +91,3 @@ MAPA LÓGICO // BANCO DE DADOS
 
 
 ATENÇÃO, para funcionar corretamente, precisa criar uma pasta no XAMPP, não no htdocs, com o nome de config e adicionar o smtp.php
-
-### CODIGO PHP
-Codigo do SMTP:
-<?php
-
-return array(
-    'usuario' => 'jvmr527@gmail.com',
-    'senha' => 'jziu rrwr smoc tddw'
-);
-
-
